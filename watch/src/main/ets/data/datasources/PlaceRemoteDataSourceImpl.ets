@@ -21,11 +21,11 @@ class OverpassMapper {
 
     return {
       id: element.id,
-      nombre: name,
-      latitud: element.lat,
-      longitud: element.lon,
-      tipo: amenity,
-      capturado: false
+      name: name,
+      lat: element.lat,
+      lon: element.lon,
+      type: amenity,
+      captured: false
     };
   }
 }

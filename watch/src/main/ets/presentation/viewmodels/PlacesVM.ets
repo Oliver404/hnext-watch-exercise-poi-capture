@@ -25,7 +25,7 @@ export default class PlacesVM {
     this.getPlacesUseCase.execute()
       .then(
         (places) => {
-          this.name = places[0].nombre
+          this.name = places[0].name
           this.campus = 'Ciudad Universitaria'
         }
       )
