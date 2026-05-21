@@ -1,4 +1,4 @@
-import PlacesVM from './PlacesVM'
+import PlacesVM from '../presentation/viewmodels/PlacesVM'
 
 const BODY_BACKGROUND: string = '#0a1b2e'
 const CARD_BACKGROUND: string = '#040b14'
