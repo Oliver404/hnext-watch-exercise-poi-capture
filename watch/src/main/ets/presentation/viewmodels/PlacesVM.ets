@@ -15,7 +15,7 @@ export default class PlacesVM {
   }
 
   onPlaceCaptured(isCaptured: boolean) {
-    // this.isCaptured = isCaptured
+    // TODO(Exercise): Implement the capture function
   }
 
   private async loadInfo() {

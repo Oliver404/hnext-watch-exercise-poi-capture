@@ -24,46 +24,18 @@ struct Index {
         LoadingProgress()
           .width(48)
           .layoutWeight(1)
-      }
-      else {
-        List({space: 8}) {
+      } else {
+        List({ space: 8 }) {
           ForEach(
             this.viewModel.places,
-            (place: Place) =>  {
+            (place: Place) => {
               ListItem() {
-                Row({ space: 8 }) {
-                  SymbolGlyph($r('sys.symbol.building'))
-                    .fontColor([this.colorC])
-                    .borderWidth(1)
-                    .borderColor(this.colorC)
-                    .borderRadius('100%')
-                    .padding(2)
-                  Column() {
-                    Text(place.name)
-                      .fontWeight(FontWeight.Bold)
-                      .fontSize(12)
-                    Text(place.type)
-                      .fontSize(10)
-                  }
-                  .alignItems(HorizontalAlign.Start)
-                  .layoutWeight(1)
-
-                  Checkbox()
-                    .select(place.captured)
-                    .margin(0)
-                    .onChange((isChecked: boolean) => {
-                      this.onPlaceCapturedStatusChange(isChecked)
-                    })
-                }
-                .backgroundColor(CARD_BACKGROUND)
-                .width('100%')
-                .padding({
-                  left: 8,
-                  top: 4,
-                  right: 8,
-                  bottom: 4
+                PlaceItem({
+                  captured: place.captured,
+                  name: place.name,
+                  type: place.type,
+                  onCapturedChange: (isCaptured) => { this.viewModel.onPlaceCaptured(isCaptured) }
                 })
-                .borderRadius(4)
               }
             }
           )
@@ -77,10 +49,48 @@ struct Index {
     .padding(24)
     .backgroundColor(BODY_BACKGROUND)
   }
+}
 
-  private onPlaceCapturedStatusChange(isCaptured: boolean) {
-    // TODO(Exercise): Explain change on isCaptured
-    // this.viewModel.onPlaceCaptured(isCaptured)
-    this.colorC = isCaptured ? PLACE_CAPTURED : PLACE_NOT_CAPTURED
+@Component
+struct PlaceItem {
+  @Require @Prop captured: boolean
+  @Require @Prop name: string
+  @Require @Prop type: string
+  @Require onCapturedChange: (isCaptured: boolean) => void
+
+  build() {
+    Row({ space: 8 }) {
+      SymbolGlyph($r('sys.symbol.building'))
+        .fontColor([this.captured ? PLACE_CAPTURED : PLACE_NOT_CAPTURED])
+        .borderWidth(1)
+        .borderColor(this.captured ? PLACE_CAPTURED : PLACE_NOT_CAPTURED)
+        .borderRadius('100%')
+        .padding(2)
+      Column() {
+        Text(this.name)
+          .fontWeight(FontWeight.Bold)
+          .fontSize(12)
+        Text(this.type)
+          .fontSize(10)
+      }
+      .alignItems(HorizontalAlign.Start)
+      .layoutWeight(1)
+
+      Checkbox()
+        .select(this.captured)
+        .margin(0)
+        .onChange((isChecked: boolean) => {
+          this.onCapturedChange(isChecked)
+        })
+    }
+    .backgroundColor(CARD_BACKGROUND)
+    .width('100%')
+    .padding({
+      left: 8,
+      top: 4,
+      right: 8,
+      bottom: 4
+    })
+    .borderRadius(4)
   }
 }
