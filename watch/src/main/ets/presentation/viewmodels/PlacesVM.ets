@@ -5,34 +5,23 @@ import { GetPlacesUseCase } from "../../domain/usecases/GetPlacesUseCase"
 
 @Observed
 export default class PlacesVM {
-  @Track isBusy: boolean = false
-  @Track name: string = ''
-  @Track campus: string = ''
-  @Track isCaptured: boolean = false
   private getPlacesUseCase: GetPlacesUseCase =
     new GetPlacesUseCase(new PlaceRepositoryImpl(new PlaceRemoteDataSourceImpl()))
+  @Track isBusy: boolean = false
+  @Track places: Place[] = []
 
   init() {
     this.loadInfo()
   }
 
   onPlaceCaptured(isCaptured: boolean) {
-    this.isCaptured = isCaptured
+    // this.isCaptured = isCaptured
   }
 
   private async loadInfo() {
     this.isBusy = true
     this.getPlacesUseCase.execute()
-      .then(
-        (places) => {
-          this.name = places[0].name
-          this.campus = 'Ciudad Universitaria'
-        }
-      )
-      .finally(
-        () => {
-          this.isBusy = false
-        }
-      )
+      .then((places) => { this.places = places })
+      .finally(() => { this.isBusy = false })
   }
 }

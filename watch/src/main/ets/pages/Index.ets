@@ -1,3 +1,4 @@
+import { Place } from '../domain/entities/Place'
 import PlacesVM from '../presentation/viewmodels/PlacesVM'
 
 const BODY_BACKGROUND: string = '#0a1b2e'
@@ -19,47 +20,56 @@ struct Index {
   build() {
     Column({ space: 8 }) {
       Text(this.title);
-      // TODO(Exercise): Explain change on isCaptured
-      // Text(this.viewModel.isCaptured + '')
       if (this.viewModel.isBusy) {
         LoadingProgress()
           .width(48)
           .layoutWeight(1)
       }
       else {
-        Row({ space: 8 }) {
-          SymbolGlyph($r('sys.symbol.building'))
-            .fontColor([this.colorC])
-            .borderWidth(1)
-            .borderColor(this.colorC)
-            .borderRadius('100%')
-            .padding(2)
-          Column() {
-            Text(this.viewModel.name)
-              .fontWeight(FontWeight.Bold)
-              .fontSize(12)
-            Text(this.viewModel.campus)
-              .fontSize(10)
-          }
-          .alignItems(HorizontalAlign.Start)
-          .layoutWeight(1)
+        List({space: 8}) {
+          ForEach(
+            this.viewModel.places,
+            (place: Place) =>  {
+              ListItem() {
+                Row({ space: 8 }) {
+                  SymbolGlyph($r('sys.symbol.building'))
+                    .fontColor([this.colorC])
+                    .borderWidth(1)
+                    .borderColor(this.colorC)
+                    .borderRadius('100%')
+                    .padding(2)
+                  Column() {
+                    Text(place.name)
+                      .fontWeight(FontWeight.Bold)
+                      .fontSize(12)
+                    Text(place.type)
+                      .fontSize(10)
+                  }
+                  .alignItems(HorizontalAlign.Start)
+                  .layoutWeight(1)
 
-          Checkbox()
-            .select(this.viewModel.isCaptured)
-            .margin(0)
-            .onChange((isChecked: boolean) => {
-              this.onPlaceCapturedStatusChange(isChecked)
-            })
+                  Checkbox()
+                    .select(place.captured)
+                    .margin(0)
+                    .onChange((isChecked: boolean) => {
+                      this.onPlaceCapturedStatusChange(isChecked)
+                    })
+                }
+                .backgroundColor(CARD_BACKGROUND)
+                .width('100%')
+                .padding({
+                  left: 8,
+                  top: 4,
+                  right: 8,
+                  bottom: 4
+                })
+                .borderRadius(4)
+              }
+            }
+          )
         }
-        .backgroundColor(CARD_BACKGROUND)
         .width('100%')
-        .padding({
-          left: 8,
-          top: 4,
-          right: 8,
-          bottom: 4
-        })
-        .borderRadius(4)
+        .layoutWeight(1)
       }
     }
     .height('100%')
