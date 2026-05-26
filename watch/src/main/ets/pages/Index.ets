@@ -34,7 +34,7 @@ struct Index {
                   captured: place.captured,
                   name: place.name,
                   type: place.type,
-                  onCapturedChange: (isCaptured) => { this.viewModel.onPlaceCaptured(isCaptured) }
+                  onCapturedChange: (isCaptured) => { this.viewModel.capturePlace(place.id) }
                 })
               }
             }
@@ -60,7 +60,7 @@ struct PlaceItem {
 
   build() {
     Row({ space: 8 }) {
-      SymbolGlyph($r('sys.symbol.building'))
+      SymbolGlyph($r('sys.symbol.local_fill'))
         .fontColor([this.captured ? PLACE_CAPTURED : PLACE_NOT_CAPTURED])
         .borderWidth(1)
         .borderColor(this.captured ? PLACE_CAPTURED : PLACE_NOT_CAPTURED)

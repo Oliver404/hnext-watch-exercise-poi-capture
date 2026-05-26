@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/oliverbotello/.ohos/config/default_poi-capture_kogATXSHQpb8wDMyN2oZ4qB_XYmQJ0pkTk3_pEWoIjQ=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B16A7C19EECE21B0FBD28B833C51E9AF7045A4AA7632DD35F7D92CDFFD6F7DBFA2BE2448456F680",
+          "profile": "/Users/oliverbotello/.ohos/config/default_poi-capture_kogATXSHQpb8wDMyN2oZ4qB_XYmQJ0pkTk3_pEWoIjQ=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/oliverbotello/.ohos/config/default_poi-capture_kogATXSHQpb8wDMyN2oZ4qB_XYmQJ0pkTk3_pEWoIjQ=.p12",
+          "storePassword": "0000001BDB7E80AB4A33E393F9D6BE42697697885BF84911CFD936EBD857A4F84867288D909B46E7034B23"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
